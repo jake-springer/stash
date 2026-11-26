@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stash"
+version = "0.1.0"
+description = "Custom Linux CLI utility"
+requires-python = ">=3.11"
+dependencies = [
+    # Add third-party packages here, e.g.:
+    # "rich>=13.7.0",
+    "rich>=15.0.0",
+]
+
+[project.scripts]
+# Maps the terminal command `myapp` to `main()` inside `src/myapp/cli.py`
+stash  = "stash.tui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

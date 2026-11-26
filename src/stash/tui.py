@@ -4,7 +4,7 @@ Programmer:     Jake Springer
 Date Started:   11/25/26
 '''
 
-from src.main import Stash
+from stash.main import Stash
 from rich import print 
 from rich.panel import Panel 
 from rich.align import Align 
@@ -51,4 +51,5 @@ class StashTUI(Stash):
             print(f"- {t.name} -> {dst}")
             self.archive(t, dst)
 
-StashTUI()
+def main():
+    StashTUI()

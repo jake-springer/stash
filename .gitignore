@@ -1,3 +1,42 @@
+# Python bytecode & caches
 __pycache__/
-src/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Packaging & setuptools build artifacts
+build/
+dist/
+*.egg-info/
+*.egg
+*.whl
+.eggs/
+
+# Virtual environments (uv .venv and legacy venv)
+.venv/
 venv/
+env/
+ENV/
+
+# Testing, linting & type-checking caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local secrets & user-specific config overrides
+# (Keep config/config.toml tracked as the clean default template)
+.env
+.env.*
+*.local.toml
+*.secret.toml
+
+# Editors, OS & temporary files
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

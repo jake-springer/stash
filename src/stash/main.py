@@ -10,8 +10,8 @@ import os
 import json 
 from datetime import datetime 
 
-TARGETS_FILE = "./targets.txt"
-CONFIG_FILE = "./config.json"
+TARGETS_FILE = "/etc/stash/targets.txt"
+CONFIG_FILE = "/etc/stash/config.json"
 
 class Stash:
     def __init__(self):
