@@ -17,8 +17,13 @@ class Stash:
     def __init__(self):
         self.targets_file = TARGETS_FILE
         self.config_file = CONFIG_FILE
+        self.config = self.load_config()
         self.targets = [] 
 
+    def load_config(self):
+        with open(self.config_file, "r") as f:
+            return json.load(f)
+        
     def archive(self, source_dir: Path, archive_path: Path) -> None:
         cmd = [
             "tar",
