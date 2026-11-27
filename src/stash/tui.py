@@ -10,8 +10,8 @@ from rich.panel import Panel
 from rich.align import Align 
 from rich.console import Console 
 from rich.progress import track
-from time import sleep
 import os
+import sys
 from pathlib import Path
 
 console = Console()
@@ -29,8 +29,10 @@ class StashTUI(Stash):
                 )
             )
         )
-        if self.os.path.exists(self.config["stash_dir"]):
+        if os.path.exists(self.config["stash_dir"]):
+            print()
             print("- Storage location: " + self.config["stash_dir"])
+            print()
 
 
     def run(self):
@@ -54,4 +56,10 @@ class StashTUI(Stash):
             self.archive(t, dst)
 
 def main():
-    StashTUI()
+    try:
+        StashTUI()
+    except KeyboardInterrupt:
+        sys.exit()
+
+if __name__ == "__main__":
+    main()
