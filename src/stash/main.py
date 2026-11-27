@@ -18,7 +18,7 @@ class Stash:
         self.targets_file = TARGETS_FILE
         self.config_file = CONFIG_FILE
         self.config = self.load_config()
-        self.targets = [] 
+        self.targets = self.load_targets()
 
     def load_config(self):
         with open(self.config_file, "r") as f:
@@ -39,11 +39,13 @@ class Stash:
     def load_targets(self):
         with open(self.targets_file, "r") as f:
             lines = f.readlines()
+        t = []
         for l in lines:
             l = l.strip()
             if l:
                 if os.path.exists(l):
-                    self.targets.append(Path(l))
+                    t.append(Path(l))
+        return t
 
     def gen_archive_name(self, src: Path):
         now = datetime.now()

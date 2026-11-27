@@ -29,10 +29,12 @@ class StashTUI(Stash):
                 )
             )
         )
+        if self.os.path.exists(self.config["stash_dir"]):
+            print("- Storage location: " + self.config["stash_dir"])
+
 
     def run(self):
         self.banner()
-        self.load_targets()
         # Check if any targets before proceeded
         if not self.targets:
             print("[red]No targets found, exiting")
