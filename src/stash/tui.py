@@ -13,13 +13,17 @@ from rich.progress import track
 import os
 import sys
 from pathlib import Path
+import argparse 
 
 console = Console()
+parser = argparse.ArgumentParser(description="Backup utility")
+parser.add_argument("--list", action="store_true", help="List target directories")
+
+args = parser.parse_args()
 
 class StashTUI(Stash):
     def __init__(self):
         super().__init__()
-        self.run()
 
     def banner(self):
         print(
@@ -34,6 +38,14 @@ class StashTUI(Stash):
             print("- Storage location: " + self.config["stash_dir"])
             print()
 
+    def list_paths(self):
+        self.banner()
+        print()
+        print("[bold]Target directories:")
+        for t in self.targets: 
+            print("- " + str(t))
+        print()
+        return
 
     def run(self):
         self.banner()
@@ -56,10 +68,13 @@ class StashTUI(Stash):
             self.archive(t, dst)
 
 def main():
+    if args.list:
+        StashTUI().list_paths()
+        return
     try:
-        StashTUI()
+        StashTUI().run()
     except KeyboardInterrupt:
         sys.exit()
 
 if __name__ == "__main__":
-    main()
+    main() 
