@@ -47,6 +47,14 @@ class Stash:
                     t.append(Path(l))
         return t
 
+    def add_target_dir(self, target: Path):
+        if target in self.targets:
+            raise Exception("Target already exists")
+
+        with open(self.targets_file, "a") as f:
+            f.write(str(target) + "\n")
+            return 
+
     def gen_archive_name(self, src: Path):
         now = datetime.now()
         date = now.strftime("%m-%d-%y")

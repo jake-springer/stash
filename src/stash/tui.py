@@ -17,6 +17,15 @@ import argparse
 
 console = Console()
 parser = argparse.ArgumentParser(description="Backup utility")
+#parser.add_argument("--add", help="Add directory to backup targets")
+parser.add_argument(
+    "--add",
+    help="Add directory to backup targets",
+    nargs="?",
+    const=Path.cwd(),
+    default=None
+)
+
 parser.add_argument("--list", action="store_true", help="List target directories")
 
 args = parser.parse_args()
@@ -47,6 +56,20 @@ class StashTUI(Stash):
         print()
         return
 
+    def add_user_path(self, t: Path):
+        '''
+        Add path to self.target_dirs, typically triggered by "--add"
+        '''
+        if t in self.targets:
+            print("Can't do, path already exists in list.")
+            return 
+        if not os.path.exists(t):
+            print("Path doesn't exist, skipping.")
+            return 
+        self.add_target_dir(t)
+        print("Successfully added path: " + str(t))
+        return 
+
     def run(self):
         self.banner()
         # Check if any targets before proceeded
@@ -71,6 +94,13 @@ def main():
     if args.list:
         StashTUI().list_paths()
         return
+    elif args.add:
+        try: 
+            StashTUI().add_user_path(args.add)
+        except PermissionError:
+            print("Permission denied. Try running as root.")
+            return 
+        return 
     try:
         StashTUI().run()
     except KeyboardInterrupt:
