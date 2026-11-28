@@ -16,17 +16,22 @@ from pathlib import Path
 import argparse 
 
 console = Console()
-parser = argparse.ArgumentParser(description="Backup utility")
+parser = argparse.ArgumentParser(description="Backup utility.")
 #parser.add_argument("--add", help="Add directory to backup targets")
 parser.add_argument(
     "--add",
-    help="Add directory to backup targets",
+    help="Add directory to backup targets. Defaults to current directory.",
     nargs="?",
     const=Path.cwd(),
     default=None
 )
-
 parser.add_argument("--list", action="store_true", help="List target directories")
+parser.add_argument(
+    "-o", "--oneshot",
+    nargs="?",
+    const=Path.cwd(), 
+    default=None 
+)
 
 args = parser.parse_args()
 
@@ -94,6 +99,7 @@ def main():
     if args.list:
         StashTUI().list_paths()
         return
+    
     elif args.add:
         try: 
             StashTUI().add_user_path(args.add)
