@@ -1,55 +1,27 @@
-# 🚀 Stash
+# stash 
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Status](https://img.shields.io/badge/Status-✨Active-brightgreen.svg)]()
+## overview
+Automated backup utility for Linux. Keeps a list of target directories and creates tar.gz archives for each. 
 
-> CLI tool for managing backups.
+## usage 
 
----
+`stash --list`
+- Displays all current target directories
 
-## ✨ Features
+`stash --add {path}`
+- Adds the given path (or cwd if no path is given) to target directories list
 
-*   **Feature 1:** A quick description of what this does.
-*   **Feature 2:** Another key function, maybe something cool or unique.
-*   **Feature 3:** Any other significant capability.
+`stash --oneshot / -o {path}`
+- Creates a one-time archive of the given directory (or cwd if no path is given)
+- Doesn't add the path to the target directories list
+- Stores the archive with the same file naming format and into the same default stash destination.
 
-## 🛠️ Installation
+## files/config 
 
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/[YourUsername]/[repository-name].git
-    cd [repository-name]
-    ```
-2.  **Install dependencies:**
-    ```bash
-    # Example for Python:
-    pip install -r requirements.txt
-
-    # Example for Node:
-    npm install
-    ```
-3.  **Run the project:**
-    ```bash
-    # Command to start/run your code
-    [Your Run Command Here]
-    ```
-
-## 💡 Usage
-
-### Basic Usage
-```bash
-# Add a directory {default = cwd} to the targets list
-stash --add
-
-# List the current target list 
-stash --list 
-
-# Run all target directories 
-stash 
-```
-
-
-
-## 📜 License
-
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
+**All config files are found in /etc/stash**
+- config.json
+    - `"stash_dir": {path}`
+        - Define where all backups will be placed.
+        - If this directory is invalid, stash will default to dumping archives in your cwd.
+- targets.txt
+    - List of target directories to archive by default, one per line. 
