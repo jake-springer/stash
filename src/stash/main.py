@@ -50,7 +50,6 @@ class Stash:
     def add_target_dir(self, target: Path):
         if target in self.targets:
             raise Exception("Target already exists")
-
         with open(self.targets_file, "a") as f:
             f.write(str(target) + "\n")
             return 
@@ -59,11 +58,3 @@ class Stash:
         now = datetime.now()
         date = now.strftime("%m-%d-%y")
         return f"{src.name.lower()}_backup_{date}.tar.gz"
-
-
-if __name__ == "__main__":
-    x = stash()
-    x.load_targets()
-    print([t.name.lower() for t in x.targets])
-    console.rule()
-    print([x.gen_archive_name(t) for t in x.targets])

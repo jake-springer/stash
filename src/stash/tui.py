@@ -60,10 +60,6 @@ class StashTUI(Stash):
         print("\n[green]Done!\n")
         return 
 
-            
-        
-        
-
     def banner(self):
         print(
             Align.center(
@@ -102,7 +98,7 @@ class StashTUI(Stash):
 
     def run(self):
         self.banner()
-        # Check if any targets before proceeded
+        # Bail if no targets configured 
         if not self.targets:
             print("[red]No targets found, exiting")
             return 

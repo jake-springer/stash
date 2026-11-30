@@ -25,3 +25,14 @@ Automated backup utility for Linux. Keeps a list of target directories and creat
         - If this directory is invalid, stash will default to dumping archives in your cwd.
 - targets.txt
     - List of target directories to archive by default, one per line. 
+
+## todo 
+- [ ] General TUI cleanup 
+- [ ] Remove target directories with CLI options 
+- [ ] Change config["stash_dir"] with CLI options 
+- [ ] systemd service/timer setup 
+- [ ] Customize archive naming scheme 
+- [ ] Logging 
+- [ ] More complex targets.txt with archive options 
+
+## problems 
