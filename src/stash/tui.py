@@ -39,6 +39,31 @@ class StashTUI(Stash):
     def __init__(self):
         super().__init__()
 
+    def oneshot(self, src_path):
+        src_path = Path(src_path)
+        if not os.path.exists(src_path):
+            print("[red]Target path doesn't exist")
+            return 
+        dst = self.gen_archive_name(src_path)
+        #todo: this check should be done in main.py
+        if os.path.exists(self.config["stash_dir"]):
+            dst = os.path.join(
+                self.config["stash_dir"],
+                dst
+            )
+        #todo:  use a rich loading wheel or something to make
+        #       this prettier that'd be cool
+        print("\nCreating new archive") 
+        print(f"- {src_path.name} -> {dst}")
+        print("This may take awhile, please wait.\n")
+        self.archive(src_path, dst)
+        print("\n[green]Done!\n")
+        return 
+
+            
+        
+        
+
     def banner(self):
         print(
             Align.center(
@@ -99,7 +124,9 @@ def main():
     if args.list:
         StashTUI().list_paths()
         return
-    
+    elif args.oneshot:
+        StashTUI().oneshot(args.oneshot)
+        return 
     elif args.add:
         try: 
             StashTUI().add_user_path(args.add)
