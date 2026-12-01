@@ -39,8 +39,7 @@ args = parser.parse_args()
 
 class StashTUI(Stash):
     def __init__(self):
-        self.verbose = args.verbose
-        super().__init__()
+        super().__init__(args.verbose)
 
     def oneshot(self, src_path):
         if src_path == ".":
@@ -93,12 +92,17 @@ class StashTUI(Stash):
         '''
         if t == ".":
             t = Path.cwd()
+        else:
+            t = Path(t)
         if t in self.targets:
-            print("Can't do, path already exists in list.")
+            print("\n[red]Can't do, path already exists in list.")
             return 
         if not os.path.exists(t):
-            print("Path doesn't exist, skipping.")
+            print("\n[red]Path doesn't exist, skipping.")
             return 
+        if t == Path(self.config["stash_dir"]):
+            print("\n[red]Can't add stash_dir as a target, skipping.")
+            return
         self.add_target_dir(t)
         print("Successfully added path: " + str(t))
         return 

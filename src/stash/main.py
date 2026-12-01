@@ -15,13 +15,14 @@ CONFIG_FILE = "/etc/stash/config.json"
 
 class Stash:
     def __init__(self, verbose=False):
-        self.targets_file = TARGETS_FILE
-        self.config_file = CONFIG_FILE
+        self.targets_file = Path(TARGETS_FILE)
+        self.config_file = Path(CONFIG_FILE)
+        self.verbose = verbose 
         self.config = self.load_config()
         self.targets = self.load_targets()
-        self.verbose = verbose 
         if self.verbose:
             self.report("Running in verbose mode.")
+        self.save_targets() # save targets file in case it was updated
 
     def report(self, msg):
         if self.verbose:
@@ -49,6 +50,8 @@ class Stash:
     def load_targets(self):
         with open(self.targets_file, "r") as f:
             lines = f.readlines()
+        if not lines:
+            return None 
         t = []
         for l in lines:
             l = Path(l.strip())
@@ -65,7 +68,7 @@ class Stash:
         with open(self.targets_file, "w") as f:
             for t in self.targets:
                 f.write(f"{t}\n")
-        self.report("Saved targets file at " + self.targets_file)
+        self.report("Saved targets file at " + str(self.targets_file))
 
     def add_target_dir(self, target: Path):
         if target in self.targets:
