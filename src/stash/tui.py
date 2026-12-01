@@ -33,10 +33,13 @@ parser.add_argument(
     default=None 
 )
 
+parser.add_argument("--verbose", "-v", action="store_true", help="Verbose mode")
+
 args = parser.parse_args()
 
 class StashTUI(Stash):
     def __init__(self):
+        self.verbose = args.verbose
         super().__init__()
 
     def oneshot(self, src_path):
@@ -88,6 +91,8 @@ class StashTUI(Stash):
         '''
         Add path to self.target_dirs, typically triggered by "--add"
         '''
+        if t == ".":
+            t = Path.cwd()
         if t in self.targets:
             print("Can't do, path already exists in list.")
             return 
@@ -119,7 +124,8 @@ class StashTUI(Stash):
             self.archive(t, dst)
 
 def main():
-    if args.list:
+    # Eval CLI args 
+    if args.list: 
         StashTUI().list_paths()
         return
     elif args.oneshot:

@@ -34,5 +34,7 @@ Automated backup utility for Linux. Keeps a list of target directories and creat
 - [ ] Customize archive naming scheme 
 - [ ] Logging 
 - [ ] More complex targets.txt with archive options 
+- [ ] Check for redundant backups (eg. "Desktop/Code" and "Desktop/")
+- [ ] Make sure stash_dir isn't in targets.txt
 
-## problems 
+## problems  

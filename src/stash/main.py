@@ -14,15 +14,25 @@ TARGETS_FILE = "/etc/stash/targets.txt"
 CONFIG_FILE = "/etc/stash/config.json"
 
 class Stash:
-    def __init__(self):
+    def __init__(self, verbose=False):
         self.targets_file = TARGETS_FILE
         self.config_file = CONFIG_FILE
         self.config = self.load_config()
         self.targets = self.load_targets()
+        self.verbose = verbose 
+        if self.verbose:
+            self.report("Running in verbose mode.")
+
+    def report(self, msg):
+        if self.verbose:
+            print(msg)
 
     def load_config(self):
+        self.report("Loading config file...")
         with open(self.config_file, "r") as f:
-            return json.load(f)
+            data = json.load(f)
+            self.report(data)
+            return data
         
     def archive(self, source_dir: Path, archive_path: Path) -> None:
         cmd = [
@@ -41,11 +51,21 @@ class Stash:
             lines = f.readlines()
         t = []
         for l in lines:
-            l = l.strip()
+            l = Path(l.strip())
             if l:
-                if os.path.exists(l):
+                if l in t: # target already exists, skip
+                    self.report(f"Duplicate path '{l}', skipping.")
+                    continue
+                elif os.path.exists(l):
                     t.append(Path(l))
+                    self.report("-> Adding target dir" + str(l))
         return t
+
+    def save_targets(self):
+        with open(self.targets_file, "w") as f:
+            for t in self.targets:
+                f.write(f"{t}\n")
+        self.report("Saved targets file at " + self.targets_file)
 
     def add_target_dir(self, target: Path):
         if target in self.targets:

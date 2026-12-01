@@ -7,6 +7,27 @@ VENV_DIR="${LIB_DIR}/.venv"
 BIN_LINK="/usr/local/bin/${APP_NAME}"
 ETC_DIR="/etc/${APP_NAME}"
 
+FAST_MODE=false
+
+# Parse flags
+for arg in "$@"; do
+    case "$arg" in
+        -f|--fast)
+            FAST_MODE=true
+            ;;
+        -h|--help)
+            echo "Usage: sudo ./install.sh [-f|--fast]"
+            echo "  -f, --fast   Skip venv creation, pip upgrades, and dependency checks (code-only update)"
+            exit 0
+            ;;
+        *)
+            echo "Unknown option: $arg" >&2
+            echo "Usage: sudo ./install.sh [-f|--fast]" >&2
+            exit 1
+            ;;
+    esac
+done
+
 # Ensure root privileges for /usr/local and /etc writes
 if [[ $EUID -ne 0 ]]; then
     echo "Error: Run with sudo (e.g., sudo ./install.sh)" >&2
@@ -18,12 +39,22 @@ TARGET_USER="${SUDO_USER:-$USER}"
 TARGET_HOME=$(getent passwd "$TARGET_USER" | cut -d: -f6)
 XDG_CONFIG_DIR="${TARGET_HOME}/.config/${APP_NAME}"
 
+if [[ "$FAST_MODE" == true && -d "$VENV_DIR" ]]; then
+    echo "==> Fast mode: updating ${APP_NAME} package files only..."
+    "${VENV_DIR}/bin/python" -c "import setuptools" 2>/dev/null || "${VENV_DIR}/bin/pip" install --no-cache-dir setuptools >/dev/null
+    "${VENV_DIR}/bin/pip" install --no-deps --no-build-isolation --no-cache-dir . >/dev/null
+    echo "==> Done (fast update)."
+    exit 0
+elif [[ "$FAST_MODE" == true ]]; then
+    echo "==> Fast mode requested, but no existing venv found. Running full install..."
+fi
+
 echo "==> Creating installation directories..."
 install -d -m 0755 "$LIB_DIR" "$ETC_DIR"
 
 echo "==> Building isolated virtual environment at ${VENV_DIR}..."
 python3 -m venv "$VENV_DIR"
-"${VENV_DIR}/bin/pip" install --upgrade pip wheel >/dev/null
+"${VENV_DIR}/bin/pip" install --upgrade pip setuptools wheel >/dev/null
 "${VENV_DIR}/bin/pip" install --no-cache-dir .
 
 echo "==> Linking executable to ${BIN_LINK}..."
