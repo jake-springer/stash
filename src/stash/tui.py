@@ -25,7 +25,7 @@ parser.add_argument(
     const=Path.cwd(),
     default=None
 )
-parser.add_argument("--list", action="store_true", help="List target directories")
+parser.add_argument("--list", "-l", action="store_true", help="List target directories")
 parser.add_argument(
     "-o", "--oneshot",
     nargs="?",
