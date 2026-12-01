@@ -40,6 +40,8 @@ class StashTUI(Stash):
         super().__init__()
 
     def oneshot(self, src_path):
+        if src_path == ".":
+            src_path = Path.cwd()
         src_path = Path(src_path)
         if not os.path.exists(src_path):
             print("[red]Target path doesn't exist")
